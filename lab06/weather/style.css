@@ -1,0 +1,25 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 1.25rem;
+}
+
+.field {
+  margin-bottom: 0.75rem;
+}
+
+label {
+  font-weight: bold;
+}
+
+select,
+input,
+button {
+  font: inherit;
+  padding: 0.3rem 0.6rem;
+}
+
+#msg {
+  margin-top: 1.25rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+}

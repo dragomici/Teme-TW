@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Message Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: download the script now, run it after the HTML has been parsed -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Weather Message Generator</h1>
+
+    <!-- GUIDED STEP 4: optional name, shown first in the message -->
+    <div class="field">
+      <label for="username">Your name (optional):</label>
+      <input id="username" type="text" autocomplete="given-name" placeholder="e.g. Ana">
+    </div>
+
+    <div class="field">
+      <label for="weather">Select the weather:</label>
+      <select id="weather">
+        <option>Sunny</option>
+        <option>Rainy</option>
+        <option>Snowy</option>
+        <option>Windy</option>
+        <!-- GUIDED STEP 6: a fifth option -->
+        <option>Foggy</option>
+      </select>
+    </div>
+
+    <button id="messageButton" type="button">Get Message</button>
+
+    <!-- aria-live: screen readers announce the text when it changes -->
+    <p id="msg" aria-live="polite"></p>
+  </main>
+</body>
+</html>
