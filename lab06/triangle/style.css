@@ -1,0 +1,48 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 1.25rem;
+  max-width: 40rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 0.75rem;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.3rem 0.6rem;
+}
+
+button {
+  display: block;
+  margin-top: 1rem;
+}
+
+.hint {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+#result {
+  margin-top: 1.25rem;
+  font-size: 1.1rem;
+  /* the message lines are separated with "\n" in textContent */
+  white-space: pre-line;
+}
+
+/* Classes that JavaScript switches on and off with classList */
+.ok {
+  color: #136f2b;
+}
+
+.error {
+  color: #b00020;
+}
+
+input.error {
+  border: 2px solid #b00020;
+}

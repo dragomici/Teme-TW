@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triangle Checker</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Triangle Checker</h1>
+    <p>Enter three positive numbers. The page tells you whether they can be the sides of a triangle.</p>
+
+    <label for="a">Side a:</label>
+    <input id="a" type="number" min="0" step="any" inputmode="decimal">
+
+    <label for="b">Side b:</label>
+    <input id="b" type="number" min="0" step="any" inputmode="decimal">
+
+    <label for="c">Side c:</label>
+    <input id="c" type="number" min="0" step="any" inputmode="decimal">
+
+    <button id="checkButton" type="button">Check</button>
+    <p class="hint">Tip: press Enter in any field to check.</p>
+
+    <!-- The result is written here by JavaScript -->
+    <div id="result" aria-live="polite"></div>
+  </main>
+</body>
+</html>
