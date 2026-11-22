@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- data.js first: it defines the questions array used by script.js -->
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Mini Quiz – Web Technologies</h1>
+    <p id="progress" class="muted">Question 1 of 6</p>
+  </header>
+
+  <main>
+    <!-- render() fills this section from the state -->
+    <section id="quiz" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <p class="muted">Lab 7 – arrays, objects and dynamic rendering</p>
+  </footer>
+</body>
+</html>
