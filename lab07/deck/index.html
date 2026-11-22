@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Trumps – Cars</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Top Trumps – Cars</h1>
+    <p class="muted">From hot hatches to supercars. Filter by body type, sort by power, top speed or 0–100 km/h, search by name – or let two random cars battle.</p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Deck controls">
+      <label>Search
+        <input id="search" type="search" placeholder="e.g. bmw">
+      </label>
+
+      <label>Body type
+        <!-- the other options are created from the data in script.js -->
+        <select id="categoryFilter">
+          <option value="all">All</option>
+        </select>
+      </label>
+
+      <label>Sort by
+        <select id="sortBy">
+          <option value="title">Title (A–Z)</option>
+          <!-- one option per stat is created from statInfo in script.js -->
+        </select>
+      </label>
+
+      <button id="battleButton" type="button">⚔ Battle!</button>
+    </section>
+
+    <section id="battle" class="battle" aria-live="polite"></section>
+
+    <!-- bonus: filled from state.wins in script.js, hidden until the first battle -->
+    <section id="ranking" class="ranking" aria-labelledby="rankingTitle" hidden>
+      <h2 id="rankingTitle">Most battle wins</h2>
+      <ol id="rankingList"></ol>
+    </section>
+
+    <p id="summary" class="muted"></p>
+    <section id="deck" class="deck" aria-label="Cards"></section>
+  </main>
+
+  <footer>
+    <p class="muted">Lab 7 – arrays, objects and dynamic rendering · Values: manufacturer data, rounded</p>
+  </footer>
+</body>
+</html>
