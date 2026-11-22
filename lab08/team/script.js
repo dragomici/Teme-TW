@@ -248,14 +248,34 @@ addForm.addEventListener("submit", (event) => {
 // ---------- TODO 7: localStorage ----------
 
 function loadTeam() {
-  // TODO 7a: JSON.parse(localStorage.getItem(STORAGE_KEY)) inside try/catch;
-  //          return the array, or [] when nothing (or nothing valid) is saved
-  return [];
+  // TODO 7a: nothing saved → getItem gives null → JSON.parse(null) is null → []
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!Array.isArray(saved)) return [];
+    // keep only entries that look like a member, so a changed value cannot break the page
+    return saved.filter(isValidMember).slice(0, MAX_TEAM);
+  } catch (error) {
+    return []; // the text was not valid JSON
+  }
+}
+
+function isValidMember(member) {
+  return typeof member === "object" && member !== null
+    && typeof member.id === "number"
+    && typeof member.name === "string"
+    && Array.isArray(member.types)
+    && typeof member.stats === "object" && member.stats !== null
+    && Object.keys(STAT_LABELS).every((key) => typeof member.stats[key] === "number");
 }
 
 function saveTeam() {
-  // TODO 7b: localStorage.setItem with JSON.stringify(state.team), inside try/catch;
-  //          on an error, tell the user in addStatus
+  // TODO 7b: only the team is stored – nothing secret
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.team));
+  } catch (error) {
+    addStatus.className = "status error";
+    addStatus.textContent = "The team could not be saved in this browser (storage full or blocked). It will be lost after a reload.";
+  }
 }
 
 // ---------- RENDER (helpers ready) ----------
