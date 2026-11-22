@@ -179,38 +179,70 @@ async function loadPokemon(query) {
 // ---------- TODO 5: read and validate the "Add to team" form ----------
 
 function readAddForm() {
-  // TODO 5a: use new FormData(addForm); return { nickname (trimmed), role }
-  return { nickname: "", role: "" };
+  // TODO 5a: FormData reads every field with a name – always as text
+  const formData = new FormData(addForm);
+  return {
+    nickname: String(formData.get("nickname") || "").trim(),
+    role: String(formData.get("role") || ""),
+  };
 }
 
 // Returns { fieldName: "message" }. The key "form" is for team rules
 // that belong to no single field. Empty object = no errors.
 function validateMember(values, pokemon) {
   const errors = {};
-  // TODO 5b:
-  //  - nickname longer than 15 characters        → errors.nickname
-  //  - role not one of ROLES                      → errors.role
-  //  - team already has MAX_TEAM members          → errors.form
-  //  - this Pokémon (same id) is already in it    → errors.form   (use some)
+  // TODO 5b
+  if (values.nickname.length > 15) {
+    errors.nickname = "The nickname can have at most 15 characters.";
+  }
+  if (!ROLES.includes(values.role)) {
+    errors.role = "Choose a role from the list.";
+  }
+  if (state.team.length >= MAX_TEAM) {
+    errors.form = `Your team is full (${MAX_TEAM} members). Remove a member first.`;
+  } else if (state.team.some((member) => member.id === pokemon.id)) {
+    errors.form = `${capitalize(pokemon.name)} is already in your team.`;
+  }
   return errors;
 }
 
 // ---------- TODO 6: show the messages and add the member ----------
 
 function showErrors(errors) {
-  // TODO 6a:
-  //  - for "nickname" and "role": write the message into #error-nickname / #error-role,
-  //    set aria-invalid on the field ("true" / "false")
-  //  - errors.form → into addStatus (class "status error")
-  //  - focus the first wrong field
+  // TODO 6a
+  const fields = ["nickname", "role"];
+
+  fields.forEach((field) => {
+    const message = errors[field] || "";
+    document.querySelector(`#error-${field}`).textContent = message;
+    addForm.elements[field].setAttribute("aria-invalid", message ? "true" : "false");
+  });
+
+  addStatus.className = errors.form ? "status error" : "status";
+  addStatus.textContent = errors.form || "";
+
+  const firstWrong = fields.find((field) => errors[field]);
+  if (firstWrong) addForm.elements[firstWrong].focus();
 }
 
 addForm.addEventListener("submit", (event) => {
-  // TODO 6b:
-  //  - stop the reload; nothing to do if state.pokemon is null
-  //  - read, validate, showErrors; stop if there are errors
-  //  - the new member: { ...state.pokemon, nickname, role } → push into state.team
-  //  - saveTeam(), reset the form, a confirmation in addStatus (class "status ok"), render()
+  // TODO 6b
+  event.preventDefault();
+  if (state.pokemon === null) return;
+
+  const values = readAddForm();
+  const errors = validateMember(values, state.pokemon);
+  showErrors(errors);
+  if (Object.keys(errors).length > 0) return;
+
+  const member = { ...state.pokemon, nickname: values.nickname, role: values.role };
+  state.team.push(member);
+
+  addForm.reset();
+  addStatus.className = "status ok";
+  addStatus.textContent = `${values.nickname || capitalize(member.name)} joined your team as ${values.role}.`;
+  saveTeam(); // writes a warning into addStatus if the team cannot be saved
+  render();
 });
 
 // ---------- TODO 7: localStorage ----------
@@ -318,15 +350,32 @@ function createMemberItem(member) {
 
 function renderTeam() {
   teamTitle.textContent = `My team (${state.team.length}/${MAX_TEAM})`;
-  // TODO 8a:
-  //  - teamEl: one createMemberItem per member
-  //  - empty team → teamSummary: "Your team is empty. Search a Pokémon and add it."
-  //  - otherwise teamSummary: the types covered, each once (map → flat → new Set),
-  //    and the strongest member by totalStats (sort a COPY)
+  // TODO 8a
+  teamEl.replaceChildren(...state.team.map(createMemberItem));
+
+  if (state.team.length === 0) {
+    teamSummary.textContent = "Your team is empty. Search a Pokémon and add it.";
+    return;
+  }
+
+  // every type only once: [["grass", "poison"], ["fire"]] → flat → Set
+  const types = [...new Set(state.team.map((member) => member.types).flat())];
+
+  // strongest = highest total; sort a COPY so the team keeps its order
+  const strongest = [...state.team].sort((a, b) => totalStats(b) - totalStats(a))[0];
+  const strongestName = strongest.nickname
+    ? `${strongest.nickname} (${capitalize(strongest.name)})`
+    : capitalize(strongest.name);
+
+  teamSummary.textContent = `Types covered (${types.length}): ${types.join(", ")} · `
+    + `Strongest: ${strongestName} with a total of ${totalStats(strongest)}`;
 }
 
 function handleRemove(id) {
-  // TODO 8b: remove the member with this id (filter), save, render
+  // TODO 8b
+  state.team = state.team.filter((member) => member.id !== id);
+  saveTeam();
+  render();
 }
 
 function render() {
