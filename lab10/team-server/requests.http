@@ -1,0 +1,87 @@
+### Requests for the VS Code extension "REST Client" (humao.rest-client).
+### Start the server first (npm run dev). Click "Send Request" above a request.
+
+@baseUrl = http://localhost:3000/api/team
+
+### 1. The team (after npm run seed: Charizard, Squirtle, Snorlax – before Lab 10: empty)
+GET {{baseUrl}}
+
+### 2. Add Pikachu → 201
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "id": 25, "name": "pikachu", "types": ["electric"],
+  "stats": { "hp": 35, "attack": 55, "defense": 40, "special-attack": 50, "special-defense": 50, "speed": 90 },
+  "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+  "height": 0.4, "weight": 6, "nickname": "Sparky", "role": "Speedster"
+}
+
+### 3. The same Pokémon again → 409 (duplicate)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "id": 25, "name": "pikachu", "types": ["electric"],
+  "stats": { "hp": 35, "attack": 55, "defense": 40, "special-attack": 50, "special-defense": 50, "speed": 90 },
+  "image": null, "height": 0.4, "weight": 6, "role": "Attacker"
+}
+
+### 4. Invalid data → 400 with details
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "id": "twenty", "name": "Pika Chu!", "types": [], "stats": { "hp": 999 },
+  "height": -1, "weight": 0, "nickname": "a much too long nickname", "role": "Boss"
+}
+
+### 5. Unknown fields are dropped (isAdmin is not stored)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "id": 1, "name": "bulbasaur", "types": ["grass", "poison"],
+  "stats": { "hp": 45, "attack": 49, "defense": 49, "special-attack": 65, "special-defense": 65, "speed": 45 },
+  "image": null, "height": 0.7, "weight": 6.9, "role": "Support", "isAdmin": true
+}
+
+### 6. Broken JSON → 400
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "id": 4,
+
+### 7. Remove Pikachu → 204
+DELETE {{baseUrl}}/25
+
+### 8. Remove it again → 404
+DELETE {{baseUrl}}/25
+
+### 9. Unknown address → 404 as JSON
+GET http://localhost:3000/api/pokemons
+
+### ---------------- Lab 10 ----------------
+
+### 10. Only one role
+GET {{baseUrl}}?role=Attacker
+
+### 11. Search in name and nickname (case-insensitive) – "Shelly" is Squirtle's nickname
+GET {{baseUrl}}?q=SHEL
+
+### 12. Unknown role → 400
+GET {{baseUrl}}?role=Boss
+
+### 13. SQL injection attempt in q → must return [] (Track A; with the planted bug: EVERY member)
+GET {{baseUrl}}?q=%25')%20OR%201%3D1%20--
+
+### 14. SQL injection with UNION → must return [] (Track A; with the planted bug: a fake member 1,2,3…)
+GET {{baseUrl}}?q=x')%20UNION%20SELECT%201,2,3,4,5,6,7,8,9%20--
+
+### 15. Restart test: stop the server (Ctrl+C), npm run dev, then send request 1 again – the team is still there.
+
+### 16. Regex characters in q → must return [] (Track B: escaped search text)
+GET {{baseUrl}}?q=.*
+
+### 17. A name with an apostrophe → [] (with the planted bug: 500)
+GET {{baseUrl}}?q=O'Brien
