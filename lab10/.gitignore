@@ -1,0 +1,12 @@
+# For all projects in this folder
+# Installed packages: recreated with "npm install", never committed
+node_modules/
+
+# Local configuration and secrets: never committed (.env.example IS committed)
+.env
+
+# Database files are data, not code: recreated with "npm run seed"
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
