@@ -1,0 +1,5 @@
+# Installed packages: recreated with "npm install", never committed
+node_modules/
+
+# Local configuration and secrets: never committed
+.env
