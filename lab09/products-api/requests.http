@@ -1,0 +1,60 @@
+### Requests for the VS Code extension "REST Client" (humao.rest-client).
+### Click "Send Request" above a request. Requests are separated by ###.
+
+@baseUrl = http://localhost:3000/api/products
+
+### 1. All products
+GET {{baseUrl}}
+
+### 2. Filtered
+GET {{baseUrl}}?category=audio
+
+### 3. One product
+GET {{baseUrl}}/1
+
+### 4. Not found → 404
+GET {{baseUrl}}/999
+
+### 5. Create → 201
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "USB-C Hub",
+  "category": "office",
+  "price": 32,
+  "rating": 3
+}
+
+### 6. Create with invalid data → 400 with details
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "x",
+  "price": "cheap",
+  "rating": 9
+}
+
+### 7. Broken JSON → 400
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "title": "broken",
+
+### 8. Update → 200
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "title": "Wireless Mouse Pro",
+  "category": "office",
+  "price": 24.99,
+  "rating": 5
+}
+
+### 9. Delete → 204
+DELETE {{baseUrl}}/3
+
+### 10. Delete again → 404
+DELETE {{baseUrl}}/3
